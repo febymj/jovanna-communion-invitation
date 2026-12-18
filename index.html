@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Jovanna Feby - First Holy Communion">
+<meta property="og:description" content="Join us to celebrate Jovanna's First Holy Communion on 7 January 2027.">
+<meta name="theme-color" content="#fff8f0">
+<title>Jovanna Feby | First Holy Communion</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#fff8f0;color:#655044;
+ font-family:Georgia,serif;text-align:center;
+}
+main{
+ max-width:520px;margin:20px auto;padding:35px 22px;
+ background:linear-gradient(150deg,#fffdf8,#f8e9df);
+ border:5px double #d5b783;border-radius:20px;
+ min-height:90vh;
+}
+.cross{font-size:45px;color:#c5a16c;margin:15px}
+.small{letter-spacing:4px;font-size:12px;color:#a88761}
+h1{font-size:39px;font-weight:normal;color:#a77d50;margin:18px 0}
+h2{font-weight:normal;font-size:23px}
+p{line-height:1.8}
+.line{width:65%;border-top:1px solid #d5b783;margin:25px auto}
+.date{font-size:27px;color:#a77d50}
+#countdown{font-size:19px;line-height:2;color:#9c754c}
+button{
+ background:#b48b60;color:white;border:0;
+ padding:12px 22px;border-radius:25px;
+ font-size:15px;margin:8px;cursor:pointer
+}
+a{color:#987044;text-decoration:none}
+.footer{font-size:13px;margin-top:30px}
+</style>
+</head>
+<body>
+<main>
+<div class="cross">✝</div>
+<div class="small">WITH GRATITUDE TO GOD</div>
+<h2>First Holy Communion</h2>
+<p>With joyful hearts, we invite you to celebrate the First Holy Communion of</p>
+<h1>Jovanna Feby</h1>
+<div class="line"></div>
+<p>May Jesus bless her and guide her always.</p>
+<div class="date">7 January 2027</div>
+<p>THURSDAY</p>
+<div class="line"></div>
+
+<h2>Holy Mass</h2>
+<p><strong>4:30 PM</strong><br>
+St Mary's Lourdes Church<br>
+Elinjipra Chowka</p>
+
+<h2>Reception</h2>
+<p><strong>6:00 PM – 9:30 PM</strong><br>
+Parish Hall, St Mary's Church<br>
+Elinjipra Chowka</p>
+
+<div class="line"></div>
+<h2>Countdown</h2>
+<div id="countdown">Loading...</div>
+
+<button onclick="music()">♫ Play Music</button>
+<br>
+<button onclick="location.href='https://www.google.com/maps/search/?api=1&query=St+Marys+Lourdes+Church+Elinjipra+Chowka'">
+📍 Church Location
+</button>
+<br>
+<button onclick="shareInvite()">Share Invitation</button>
+
+<div class="line"></div>
+<p>We look forward to celebrating this special day with you.</p>
+<div class="footer">With love and prayers ❤️</div>
+</main>
+
+<script>
+const eventDate = new Date("2027-01-07T16:30:00+05:30");
+function updateCountdown(){
+ let diff=eventDate-new Date();
+ if(diff<=0){
+ document.getElementById("countdown").innerText="The special day is here!";
+ return;
+ }
+ let d=Math.floor(diff/86400000);
+ let h=Math.floor(diff%86400000/3600000);
+ let m=Math.floor(diff%3600000/60000);
+ let s=Math.floor(diff%60000/1000);
+ document.getElementById("countdown").innerText=
+ d+" Days : "+h+" Hours : "+m+" Minutes : "+s+" Seconds";
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+let audioContext,playing=false,timer;
+function music(){
+ if(playing){
+ clearInterval(timer);
+ playing=false;
+ return;
+ }
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;
+ audioContext=new AudioCtx();
+ audioContext.resume();
+ playing=true;
+ const notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,659.25];
+ let i=0;
+ function playNote(){
+  if(!playing)return;
+  let osc=audioContext.createOscillator();
+  let gain=audioContext.createGain();
+  osc.type="sine";
+  osc.frequency.value=notes[i++%notes.length];
+  gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.10,audioContext.currentTime+0.08);
+  gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+0.8);
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+  osc.start();
+  osc.stop(audioContext.currentTime+0.85);
+ }
+ playNote();
+ timer=setInterval(playNote,900);
+}
+
+async function shareInvite(){
+ if(navigator.share){
+  await navigator.share({
+   title:"Jovanna Feby's First Holy Communion",
+   text:"Please join us to celebrate Jovanna Feby's First Holy Communion on 7 January 2027.",
+   url:location.href
+  });
+ }else{
+  await navigator.clipboard.writeText(location.href);
+  alert("Invitation link copied!");
+ }
+}
+</script>
+</body>
+</html>
